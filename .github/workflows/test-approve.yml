@@ -1,0 +1,52 @@
+name: test-approve
+
+# Throwaway: checks whether GITHUB_TOKEN can approve the pull_request runs that its own push
+# leaves in `action_required`. Delete with the branch; never merge.
+
+on: pull_request
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  test:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.head_ref }}
+      - name: Push an empty commit with GITHUB_TOKEN
+        id: push
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit --allow-empty -m "test: empty commit pushed with GITHUB_TOKEN"
+          git push
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - name: Approve held runs (same loop as dependabot.yml)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SHA: ${{ steps.push.outputs.sha }}
+        run: |
+          for attempt in 1 2 3 4 5 6; do
+            ids=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs?head_sha=$SHA&status=action_required" \
+              --jq '.workflow_runs[].id')
+            [ -n "$ids" ] && break
+            echo "no held runs yet (attempt $attempt)"; sleep 10
+          done
+          echo "held runs: ${ids:-none}"
+          for id in $ids; do
+            echo "approving run $id"
+            gh api -X POST "repos/$GITHUB_REPOSITORY/actions/runs/$id/approve" \
+              && echo "approve OK for $id" || echo "::warning::could not approve run $id"
+          done
+      - name: Show resulting runs
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SHA: ${{ steps.push.outputs.sha }}
+        run: |
+          sleep 90
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs?head_sha=$SHA" \
+            --jq '.workflow_runs[]|"\(.name) \(.event) \(.status) \(.conclusion)"'
