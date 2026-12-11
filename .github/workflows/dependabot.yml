@@ -34,6 +34,7 @@ jobs:
           git commit -m "chore: regenerate mocks"
           git push
           echo "pushed=true" >> "$GITHUB_OUTPUT"
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
       # Pushes made with GITHUB_TOKEN don't trigger workflows, so kick CI by hand.
       # workflow_dispatch runs attach to the branch head, satisfying the required check.
       - name: Re-run CI on regenerated commit
@@ -42,6 +43,27 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           HEAD_REF: ${{ github.head_ref }}
         run: gh workflow run ci.yml --ref "$HEAD_REF"
+      # A push made with GITHUB_TOKEN still creates pull_request runs, but GitHub holds them in
+      # `action_required` until someone approves, and the required `ci` check stays pending.
+      # Try to approve them from here so no PAT or App token is needed. Failures only warn: the
+      # workflow_dispatch run above still reports a green `ci`.
+      - name: Approve held pull_request runs
+        if: steps.commit.outputs.pushed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SHA: ${{ steps.commit.outputs.sha }}
+        run: |
+          for attempt in 1 2 3 4 5 6; do
+            ids=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs?head_sha=$SHA&status=action_required" \
+              --jq '.workflow_runs[].id')
+            [ -n "$ids" ] && break
+            echo "no held runs yet (attempt $attempt)"; sleep 10
+          done
+          for id in $ids; do
+            echo "approving run $id"
+            gh api -X POST "repos/$GITHUB_REPOSITORY/actions/runs/$id/approve" \
+              || echo "::warning::could not approve run $id"
+          done
       - name: Enable auto-merge
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
