@@ -201,7 +201,7 @@ func (_mock *ReceiveChannel) ReceiveAsync(valuePtr any) bool {
 	}
 
 	var r0 bool
-	if returnFunc, ok := ret.Get(0).(func(any) bool); ok {
+	if returnFunc, ok1 := ret.Get(0).(func(any) bool); ok1 {
 		r0 = returnFunc(valuePtr)
 	} else {
 		r0 = ret.Get(0).(bool)
@@ -253,15 +253,15 @@ func (_mock *ReceiveChannel) ReceiveAsyncWithMoreFlag(valuePtr any) (bool, bool)
 
 	var r0 bool
 	var r1 bool
-	if returnFunc, ok := ret.Get(0).(func(any) (bool, bool)); ok {
+	if returnFunc, ok1 := ret.Get(0).(func(any) (bool, bool)); ok1 {
 		return returnFunc(valuePtr)
 	}
-	if returnFunc, ok := ret.Get(0).(func(any) bool); ok {
+	if returnFunc, ok1 := ret.Get(0).(func(any) bool); ok1 {
 		r0 = returnFunc(valuePtr)
 	} else {
 		r0 = ret.Get(0).(bool)
 	}
-	if returnFunc, ok := ret.Get(1).(func(any) bool); ok {
+	if returnFunc, ok1 := ret.Get(1).(func(any) bool); ok1 {
 		r1 = returnFunc(valuePtr)
 	} else {
 		r1 = ret.Get(1).(bool)
@@ -313,15 +313,15 @@ func (_mock *ReceiveChannel) ReceiveWithTimeout(ctx workflow.Context, timeout ti
 
 	var r0 bool
 	var r1 bool
-	if returnFunc, ok := ret.Get(0).(func(workflow.Context, time.Duration, any) (bool, bool)); ok {
+	if returnFunc, ok1 := ret.Get(0).(func(workflow.Context, time.Duration, any) (bool, bool)); ok1 {
 		return returnFunc(ctx, timeout, valuePtr)
 	}
-	if returnFunc, ok := ret.Get(0).(func(workflow.Context, time.Duration, any) bool); ok {
+	if returnFunc, ok1 := ret.Get(0).(func(workflow.Context, time.Duration, any) bool); ok1 {
 		r0 = returnFunc(ctx, timeout, valuePtr)
 	} else {
 		r0 = ret.Get(0).(bool)
 	}
-	if returnFunc, ok := ret.Get(1).(func(workflow.Context, time.Duration, any) bool); ok {
+	if returnFunc, ok1 := ret.Get(1).(func(workflow.Context, time.Duration, any) bool); ok1 {
 		r1 = returnFunc(ctx, timeout, valuePtr)
 	} else {
 		r1 = ret.Get(1).(bool)

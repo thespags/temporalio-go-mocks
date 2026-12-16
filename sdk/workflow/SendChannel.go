@@ -177,7 +177,7 @@ func (_mock *SendChannel) SendAsync(v any) bool {
 	}
 
 	var r0 bool
-	if returnFunc, ok := ret.Get(0).(func(any) bool); ok {
+	if returnFunc, ok1 := ret.Get(0).(func(any) bool); ok1 {
 		r0 = returnFunc(v)
 	} else {
 		r0 = ret.Get(0).(bool)
