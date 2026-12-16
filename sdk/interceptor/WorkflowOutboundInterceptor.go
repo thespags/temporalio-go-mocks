@@ -293,19 +293,19 @@ func (_e *WorkflowOutboundInterceptor_Expecter) ExecuteActivity(ctx any, activit
 }
 
 func (_c *WorkflowOutboundInterceptor_ExecuteActivity_Call) Run(run func(ctx workflow.Context, activityType string, args ...any)) *WorkflowOutboundInterceptor_ExecuteActivity_Call {
-	_c.Call.Run(func(args mock.Arguments) {
+	_c.Call.Run(func(args1 mock.Arguments) {
 		var arg0 workflow.Context
-		if args[0] != nil {
-			arg0 = args[0].(workflow.Context)
+		if args1[0] != nil {
+			arg0 = args1[0].(workflow.Context)
 		}
 		var arg1 string
-		if args[1] != nil {
-			arg1 = args[1].(string)
+		if args1[1] != nil {
+			arg1 = args1[1].(string)
 		}
 		var arg2 []any
 		var variadicArgs []any
-		if len(args) > 2 {
-			variadicArgs = args[2].([]any)
+		if len(args1) > 2 {
+			variadicArgs = args1[2].([]any)
 		}
 		arg2 = variadicArgs
 		run(
@@ -367,19 +367,19 @@ func (_e *WorkflowOutboundInterceptor_Expecter) ExecuteChildWorkflow(ctx any, ch
 }
 
 func (_c *WorkflowOutboundInterceptor_ExecuteChildWorkflow_Call) Run(run func(ctx workflow.Context, childWorkflowType string, args ...any)) *WorkflowOutboundInterceptor_ExecuteChildWorkflow_Call {
-	_c.Call.Run(func(args mock.Arguments) {
+	_c.Call.Run(func(args1 mock.Arguments) {
 		var arg0 workflow.Context
-		if args[0] != nil {
-			arg0 = args[0].(workflow.Context)
+		if args1[0] != nil {
+			arg0 = args1[0].(workflow.Context)
 		}
 		var arg1 string
-		if args[1] != nil {
-			arg1 = args[1].(string)
+		if args1[1] != nil {
+			arg1 = args1[1].(string)
 		}
 		var arg2 []any
 		var variadicArgs []any
-		if len(args) > 2 {
-			variadicArgs = args[2].([]any)
+		if len(args1) > 2 {
+			variadicArgs = args1[2].([]any)
 		}
 		arg2 = variadicArgs
 		run(
@@ -441,19 +441,19 @@ func (_e *WorkflowOutboundInterceptor_Expecter) ExecuteLocalActivity(ctx any, ac
 }
 
 func (_c *WorkflowOutboundInterceptor_ExecuteLocalActivity_Call) Run(run func(ctx workflow.Context, activityType string, args ...any)) *WorkflowOutboundInterceptor_ExecuteLocalActivity_Call {
-	_c.Call.Run(func(args mock.Arguments) {
+	_c.Call.Run(func(args1 mock.Arguments) {
 		var arg0 workflow.Context
-		if args[0] != nil {
-			arg0 = args[0].(workflow.Context)
+		if args1[0] != nil {
+			arg0 = args1[0].(workflow.Context)
 		}
 		var arg1 string
-		if args[1] != nil {
-			arg1 = args[1].(string)
+		if args1[1] != nil {
+			arg1 = args1[1].(string)
 		}
 		var arg2 []any
 		var variadicArgs []any
-		if len(args) > 2 {
-			variadicArgs = args[2].([]any)
+		if len(args1) > 2 {
+			variadicArgs = args1[2].([]any)
 		}
 		arg2 = variadicArgs
 		run(
@@ -1535,19 +1535,19 @@ func (_e *WorkflowOutboundInterceptor_Expecter) NewContinueAsNewError(ctx any, w
 }
 
 func (_c *WorkflowOutboundInterceptor_NewContinueAsNewError_Call) Run(run func(ctx workflow.Context, wfn any, args ...any)) *WorkflowOutboundInterceptor_NewContinueAsNewError_Call {
-	_c.Call.Run(func(args mock.Arguments) {
+	_c.Call.Run(func(args1 mock.Arguments) {
 		var arg0 workflow.Context
-		if args[0] != nil {
-			arg0 = args[0].(workflow.Context)
+		if args1[0] != nil {
+			arg0 = args1[0].(workflow.Context)
 		}
 		var arg1 any
-		if args[1] != nil {
-			arg1 = args[1].(any)
+		if args1[1] != nil {
+			arg1 = args1[1].(any)
 		}
 		var arg2 []any
 		var variadicArgs []any
-		if len(args) > 2 {
-			variadicArgs = args[2].([]any)
+		if len(args1) > 2 {
+			variadicArgs = args1[2].([]any)
 		}
 		arg2 = variadicArgs
 		run(
@@ -1608,23 +1608,23 @@ func (_e *WorkflowOutboundInterceptor_Expecter) NewContinueAsNewErrorWithOptions
 }
 
 func (_c *WorkflowOutboundInterceptor_NewContinueAsNewErrorWithOptions_Call) Run(run func(ctx workflow.Context, options workflow.ContinueAsNewErrorOptions, wfn any, args ...any)) *WorkflowOutboundInterceptor_NewContinueAsNewErrorWithOptions_Call {
-	_c.Call.Run(func(args mock.Arguments) {
+	_c.Call.Run(func(args1 mock.Arguments) {
 		var arg0 workflow.Context
-		if args[0] != nil {
-			arg0 = args[0].(workflow.Context)
+		if args1[0] != nil {
+			arg0 = args1[0].(workflow.Context)
 		}
 		var arg1 workflow.ContinueAsNewErrorOptions
-		if args[1] != nil {
-			arg1 = args[1].(workflow.ContinueAsNewErrorOptions)
+		if args1[1] != nil {
+			arg1 = args1[1].(workflow.ContinueAsNewErrorOptions)
 		}
 		var arg2 any
-		if args[2] != nil {
-			arg2 = args[2].(any)
+		if args1[2] != nil {
+			arg2 = args1[2].(any)
 		}
 		var arg3 []any
 		var variadicArgs []any
-		if len(args) > 3 {
-			variadicArgs = args[3].([]any)
+		if len(args1) > 3 {
+			variadicArgs = args1[3].([]any)
 		}
 		arg3 = variadicArgs
 		run(
@@ -2681,35 +2681,35 @@ func (_e *WorkflowOutboundInterceptor_Expecter) SignalWithStartWorkflow(ctx any,
 }
 
 func (_c *WorkflowOutboundInterceptor_SignalWithStartWorkflow_Call) Run(run func(ctx workflow.Context, opts workflow.SignalWithStartWorkflowOptions, id string, signal string, signalArg any, workflow1 string, args ...any)) *WorkflowOutboundInterceptor_SignalWithStartWorkflow_Call {
-	_c.Call.Run(func(args mock.Arguments) {
+	_c.Call.Run(func(args1 mock.Arguments) {
 		var arg0 workflow.Context
-		if args[0] != nil {
-			arg0 = args[0].(workflow.Context)
+		if args1[0] != nil {
+			arg0 = args1[0].(workflow.Context)
 		}
 		var arg1 workflow.SignalWithStartWorkflowOptions
-		if args[1] != nil {
-			arg1 = args[1].(workflow.SignalWithStartWorkflowOptions)
+		if args1[1] != nil {
+			arg1 = args1[1].(workflow.SignalWithStartWorkflowOptions)
 		}
 		var arg2 string
-		if args[2] != nil {
-			arg2 = args[2].(string)
+		if args1[2] != nil {
+			arg2 = args1[2].(string)
 		}
 		var arg3 string
-		if args[3] != nil {
-			arg3 = args[3].(string)
+		if args1[3] != nil {
+			arg3 = args1[3].(string)
 		}
 		var arg4 any
-		if args[4] != nil {
-			arg4 = args[4].(any)
+		if args1[4] != nil {
+			arg4 = args1[4].(any)
 		}
 		var arg5 string
-		if args[5] != nil {
-			arg5 = args[5].(string)
+		if args1[5] != nil {
+			arg5 = args1[5].(string)
 		}
 		var arg6 []any
 		var variadicArgs []any
-		if len(args) > 6 {
-			variadicArgs = args[6].([]any)
+		if len(args1) > 6 {
+			variadicArgs = args1[6].([]any)
 		}
 		arg6 = variadicArgs
 		run(

@@ -1268,23 +1268,23 @@ func (_e *Client_Expecter) ExecuteActivity(ctx any, options any, activity any, a
 }
 
 func (_c *Client_ExecuteActivity_Call) Run(run func(ctx context.Context, options client.StartActivityOptions, activity any, args ...any)) *Client_ExecuteActivity_Call {
-	_c.Call.Run(func(args mock.Arguments) {
+	_c.Call.Run(func(args1 mock.Arguments) {
 		var arg0 context.Context
-		if args[0] != nil {
-			arg0 = args[0].(context.Context)
+		if args1[0] != nil {
+			arg0 = args1[0].(context.Context)
 		}
 		var arg1 client.StartActivityOptions
-		if args[1] != nil {
-			arg1 = args[1].(client.StartActivityOptions)
+		if args1[1] != nil {
+			arg1 = args1[1].(client.StartActivityOptions)
 		}
 		var arg2 any
-		if args[2] != nil {
-			arg2 = args[2].(any)
+		if args1[2] != nil {
+			arg2 = args1[2].(any)
 		}
 		var arg3 []any
 		var variadicArgs []any
-		if len(args) > 3 {
-			variadicArgs = args[3].([]any)
+		if len(args1) > 3 {
+			variadicArgs = args1[3].([]any)
 		}
 		arg3 = variadicArgs
 		run(
@@ -1357,23 +1357,23 @@ func (_e *Client_Expecter) ExecuteWorkflow(ctx any, options any, workflow any, a
 }
 
 func (_c *Client_ExecuteWorkflow_Call) Run(run func(ctx context.Context, options client.StartWorkflowOptions, workflow any, args ...any)) *Client_ExecuteWorkflow_Call {
-	_c.Call.Run(func(args mock.Arguments) {
+	_c.Call.Run(func(args1 mock.Arguments) {
 		var arg0 context.Context
-		if args[0] != nil {
-			arg0 = args[0].(context.Context)
+		if args1[0] != nil {
+			arg0 = args1[0].(context.Context)
 		}
 		var arg1 client.StartWorkflowOptions
-		if args[1] != nil {
-			arg1 = args[1].(client.StartWorkflowOptions)
+		if args1[1] != nil {
+			arg1 = args1[1].(client.StartWorkflowOptions)
 		}
 		var arg2 any
-		if args[2] != nil {
-			arg2 = args[2].(any)
+		if args1[2] != nil {
+			arg2 = args1[2].(any)
 		}
 		var arg3 []any
 		var variadicArgs []any
-		if len(args) > 3 {
-			variadicArgs = args[3].([]any)
+		if len(args1) > 3 {
+			variadicArgs = args1[3].([]any)
 		}
 		arg3 = variadicArgs
 		run(
@@ -2469,19 +2469,19 @@ func (_e *Client_Expecter) NewWithStartWorkflowOperation(options any, workflow a
 }
 
 func (_c *Client_NewWithStartWorkflowOperation_Call) Run(run func(options client.StartWorkflowOptions, workflow any, args ...any)) *Client_NewWithStartWorkflowOperation_Call {
-	_c.Call.Run(func(args mock.Arguments) {
+	_c.Call.Run(func(args1 mock.Arguments) {
 		var arg0 client.StartWorkflowOptions
-		if args[0] != nil {
-			arg0 = args[0].(client.StartWorkflowOptions)
+		if args1[0] != nil {
+			arg0 = args1[0].(client.StartWorkflowOptions)
 		}
 		var arg1 any
-		if args[1] != nil {
-			arg1 = args[1].(any)
+		if args1[1] != nil {
+			arg1 = args1[1].(any)
 		}
 		var arg2 []any
 		var variadicArgs []any
-		if len(args) > 2 {
-			variadicArgs = args[2].([]any)
+		if len(args1) > 2 {
+			variadicArgs = args1[2].([]any)
 		}
 		arg2 = variadicArgs
 		run(
@@ -2600,27 +2600,27 @@ func (_e *Client_Expecter) QueryWorkflow(ctx any, workflowID any, runID any, que
 }
 
 func (_c *Client_QueryWorkflow_Call) Run(run func(ctx context.Context, workflowID string, runID string, queryType string, args ...any)) *Client_QueryWorkflow_Call {
-	_c.Call.Run(func(args mock.Arguments) {
+	_c.Call.Run(func(args1 mock.Arguments) {
 		var arg0 context.Context
-		if args[0] != nil {
-			arg0 = args[0].(context.Context)
+		if args1[0] != nil {
+			arg0 = args1[0].(context.Context)
 		}
 		var arg1 string
-		if args[1] != nil {
-			arg1 = args[1].(string)
+		if args1[1] != nil {
+			arg1 = args1[1].(string)
 		}
 		var arg2 string
-		if args[2] != nil {
-			arg2 = args[2].(string)
+		if args1[2] != nil {
+			arg2 = args1[2].(string)
 		}
 		var arg3 string
-		if args[3] != nil {
-			arg3 = args[3].(string)
+		if args1[3] != nil {
+			arg3 = args1[3].(string)
 		}
 		var arg4 []any
 		var variadicArgs []any
-		if len(args) > 4 {
-			variadicArgs = args[4].([]any)
+		if len(args1) > 4 {
+			variadicArgs = args1[4].([]any)
 		}
 		arg4 = variadicArgs
 		run(
